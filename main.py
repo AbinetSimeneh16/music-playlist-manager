@@ -20,4 +20,17 @@ if current is not None:
 else:
     print("No song is currently playing")
 
+print("\n Testing Next_song")
+next_track=playlist.next_song()
+if next_track is not None:
+    print("Now playing:", next_track.title,"-",next_track.artist)
+else:
+    print("No next song available")
+print("\n Testing the boundary condition")
+next_track=playlist.next_song()
+if next_track is None:
+    print("No next song available")
+print("\n Testing whether that current song remains believer")
+print(playlist.current_song().title)
+
 
