@@ -10,7 +10,14 @@ playlist.add_song(song2)
 
 print(playlist.head.song.title)
 print(playlist.head.next.song.title)
+
 print("\nDisplaying playlist:")
 playlist.display_playlist()
-empty_playlist = Playlist()
-empty_playlist.display_playlist()
+
+current=playlist.current_song()
+if current is not None:
+    print("currently playing:", current.title,"-",current.artist)
+else:
+    print("No song is currently playing")
+
+

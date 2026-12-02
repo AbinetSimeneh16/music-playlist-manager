@@ -38,3 +38,8 @@ class Playlist:
         while temp is not None:
             print(temp.song.title, temp.song.artist)
             temp=temp.next
+    def current_song(self):
+        if self.current is None:
+            return None
+        else:
+            return self.current.song
