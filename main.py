@@ -4,13 +4,14 @@ playlist = Playlist()
 
 song1 = Song(1, "Happy", "NF", "HOPE", 263)
 song2 = Song(2, "Believer", "Imagine Dragons", "Evolve", 204)
+song3 = Song(3, "motto", "NF", "Fear", 200)
 
 playlist.add_song(song1)
 playlist.add_song(song2)
+playlist.add_song(song3)
 
 print(playlist.head.song.title)
 print(playlist.head.next.song.title)
-
 print("\nDisplaying playlist:")
 playlist.display_playlist()
 
@@ -28,9 +29,22 @@ else:
     print("No next song available")
 print("\n Testing the boundary condition")
 next_track=playlist.next_song()
+next_track=playlist.next_song()
 if next_track is None:
     print("No next song available")
-print("\n Testing whether that current song remains believer")
+print("\n Testing whether that current song remains Motto")
 print(playlist.current_song().title)
+
+print("\n Testing removing a middle song in single linked list")
+removed=playlist.remove_song(2)
+if removed is not None:
+    print("Removed:", removed.title)
+else:
+    print("song is not found")
+print("remaining songs")
+playlist.display_playlist()
+print("\n checking to remove a non existent song")
+removed=playlist.remove_song(99)
+print(removed)
 
 

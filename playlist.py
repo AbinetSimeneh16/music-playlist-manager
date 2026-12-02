@@ -50,3 +50,31 @@ class Playlist:
             return None
         self.current=self.current.next
         return self.current.song
+    def remove_song(self,song_id):
+        temp=self.head
+        previous=None
+        while temp is not None:
+            if temp.song.song_id==song_id:
+                break
+            previous=temp
+            temp=temp.next
+        if temp is None:
+            return None
+        successor = temp.next
+        removed_song = temp.song
+        if previous is None:
+            self.head=temp.next
+        else:
+            previous.next=temp.next
+        if temp==self.tail:
+            self.tail=previous
+        if self.head is None:
+            self.tail=None
+            self.current=None
+            return removed_song
+        if self.current == temp:
+            if successor is not None:
+                self.current = successor
+            else:
+                self.current = previous
+        return removed_song
