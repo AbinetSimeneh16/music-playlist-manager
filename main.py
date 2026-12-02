@@ -1,4 +1,5 @@
 from playlist import Song, Playlist
+print("\n Testing add song function in single linked list")
 
 playlist = Playlist()
 
@@ -12,8 +13,13 @@ playlist.add_song(song3)
 
 print(playlist.head.song.title)
 print(playlist.head.next.song.title)
+print("\nAdding duplicated song")
+song4 = Song(1, "Happy", "NF", "HOPE", 263)
+playlist.add_song(song4)
+
 print("\nDisplaying playlist:")
 playlist.display_playlist()
+print("\n displaying current song")
 
 current=playlist.current_song()
 if current is not None:

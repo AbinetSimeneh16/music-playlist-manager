@@ -22,6 +22,12 @@ class Playlist:
         self.tail=None
         self.current=None
     def add_song(self,song):
+        temporary=self.head
+        while temporary is not None:
+            if temporary.song.song_id==song.song_id:
+                print("Duplicate song ID.song  not added.")
+                return
+            temporary=temporary.next
         newnode=Node(song)
         if self.head is None:
             self.head=newnode
