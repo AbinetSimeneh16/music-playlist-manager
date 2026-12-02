@@ -65,4 +65,11 @@ else:
     while results is not None:
         print(results.song.title,"-",results.song.artist)
         results=results.next
+print("\n Testing total duration")
+total=playlist.total_duration()
+print("total duration:",total,"seconds")
+print("\n Testing the duration of an empty playlist")
+empty_playlist=Playlist()
+print(empty_playlist.total_duration())
+
 

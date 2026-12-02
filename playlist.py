@@ -22,22 +22,22 @@ class Playlist:
         self.tail=None
         self.current=None
     def add_song(self,song):
-        new_node=Node(song)
+        newnode=Node(song)
         if self.head is None:
-            self.head=new_node
-            self.tail=new_node
-            self.current=new_node
+            self.head=newnode
+            self.tail=newnode
+            self.current=newnode
         else:
-            self.tail.next=new_node
-            self.tail=new_node
+            self.tail.next=newnode
+            self.tail=newnode
     def display_playlist(self):
-        temp=self.head
-        if temp is None:
+        temporary=self.head
+        if temporary is None:
             print("The playlist is empty")
             return
-        while temp is not None:
-            print(temp.song.title, temp.song.artist)
-            temp=temp.next
+        while temporary is not None:
+            print(temporary.song.title, temporary.song.artist)
+            temporary=temporary.next
     def current_song(self):
         if self.current is None:
             return None
@@ -51,45 +51,52 @@ class Playlist:
         self.current=self.current.next
         return self.current.song
     def remove_song(self,song_id):
-        temp=self.head
+        temporary=self.head
         previous=None
-        while temp is not None:
-            if temp.song.song_id==song_id:
+        while temporary is not None:
+            if temporary.song.song_id==song_id:
                 break
-            previous=temp
-            temp=temp.next
-        if temp is None:
+            previous=temporary
+            temporary=temporary.next
+        if temporary is None:
             return None
-        successor = temp.next
-        removed_song = temp.song
+        successor = temporary.next
+        removed_song = temporary.song
         if previous is None:
-            self.head=temp.next
+            self.head=temporary.next
         else:
-            previous.next=temp.next
-        if temp==self.tail:
+            previous.next=temporary.next
+        if temporary==self.tail:
             self.tail=previous
         if self.head is None:
             self.tail=None
             self.current=None
             return removed_song
-        if self.current == temp:
+        if self.current == temporary:
             if successor is not None:
                 self.current = successor
             else:
                 self.current = previous
         return removed_song
     def search_song(self,keyword):
-        results_head=None
-        results_tail=None
-        temp=self.head
-        while temp is not None:
-            if(keyword.lower() in temp.song.title.lower()or keyword.lower() in temp.song.artist.lower()):
-                new_node=Node(temp.song)
-                if results_head is None:
-                    results_head=new_node
-                    results_tail=new_node
+        resultshead=None
+        resultstail=None
+        temporary=self.head
+        while temporary is not None:
+            if(keyword.lower() in temporary.song.title.lower()or keyword.lower() in temporary.song.artist.lower()):
+                newnode=Node(temporary.song)
+                if resultshead is None:
+                    resultshead=newnode
+                    resultstail=newnode
                 else:
-                    results_tail.next=new_node
-                    results_tail=new_node
-            temp=temp.next
-        return results_head
+                    resultstail.next=newnode
+                    resultstail=newnode
+            temporary=temporary.next
+        return resultshead
+    def total_duration(self):
+        total=0
+        temporary=self.head
+        while temporary is not None:
+            total+=temporary.song.duration
+            temporary=temporary.next
+        return total
