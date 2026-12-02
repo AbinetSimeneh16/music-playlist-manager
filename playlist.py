@@ -30,3 +30,11 @@ class Playlist:
         else:
             self.tail.next=new_node
             self.tail=new_node
+    def display_playlist(self):
+        temp=self.head
+        if temp is None:
+            print("The playlist is empty")
+            return
+        while temp is not None:
+            print(temp.song.title, temp.song.artist)
+            temp=temp.next
