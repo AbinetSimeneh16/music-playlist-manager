@@ -71,5 +71,12 @@ print("total duration:",total,"seconds")
 print("\n Testing the duration of an empty playlist")
 empty_playlist=Playlist()
 print(empty_playlist.total_duration())
-
+print("\n Testing reverse playlist using single linked list")
+playlist.reverse_playlist()
+playlist.display_playlist()
+print("\n reversing an empty playlist")
+empty_playlist=Playlist()
+empty_playlist.reverse_playlist()
+print(empty_playlist.head)
+print(empty_playlist.tail)
 

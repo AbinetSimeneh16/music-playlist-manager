@@ -100,3 +100,17 @@ class Playlist:
             total+=temporary.song.duration
             temporary=temporary.next
         return total
+    def reverse_playlist(self):
+        if self.head is None or self.head.next is None:
+            return
+        oldhead=self.head
+        previous=None
+        current=self.head
+        nextnode=None
+        while current is not None:
+            nextnode=current.next
+            current.next=previous
+            previous=current
+            current=nextnode
+        self.head=previous
+        self.tail=oldhead
