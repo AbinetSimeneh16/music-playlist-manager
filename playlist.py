@@ -114,3 +114,39 @@ class Playlist:
             current=nextnode
         self.head=previous
         self.tail=oldhead
+    def insert_song(self,p,song):
+        if p<0:
+            print("invalid position")
+            return
+        temporary=self.head
+        while temporary is not None:
+            if temporary.song.song_id==song.song_id:
+                print("Duplicate song ID. song not inserted.")
+                return
+            temporary=temporary.next
+        newnode=Node(song)
+        if self.head is None:
+            if p !=0:
+                print("invalid position!")
+                return
+            self.head=newnode
+            self.tail=newnode
+            self.current=newnode
+            return
+        if p==0:
+            newnode.next=self.head
+            self.head=newnode
+            return
+        temporary=self.head
+        n=0
+        while n<p-1 and temporary is not None:
+            temporary=temporary.next
+            n+=1
+        if temporary is None:
+            print("Invalid position")
+            return
+        newnode.next=temporary.next
+        temporary.next=newnode
+        if temporary==self.tail:
+            self.tail=newnode
+            
