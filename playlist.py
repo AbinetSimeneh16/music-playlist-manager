@@ -78,3 +78,18 @@ class Playlist:
             else:
                 self.current = previous
         return removed_song
+    def search_song(self,keyword):
+        results_head=None
+        results_tail=None
+        temp=self.head
+        while temp is not None:
+            if(keyword.lower() in temp.song.title.lower()or keyword.lower() in temp.song.artist.lower()):
+                new_node=Node(temp.song)
+                if results_head is None:
+                    results_head=new_node
+                    results_tail=new_node
+                else:
+                    results_tail.next=new_node
+                    results_tail=new_node
+            temp=temp.next
+        return results_head

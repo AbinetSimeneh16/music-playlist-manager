@@ -46,5 +46,23 @@ playlist.display_playlist()
 print("\n checking to remove a non existent song")
 removed=playlist.remove_song(99)
 print(removed)
-
+print("\n Testing the search song using single linked list")
+results=playlist.search_song("NF")
+if results is None:
+    print("No matching songs found")
+else:
+    while results is not None:
+        print(results.song.title,"-",results.song.artist)
+        results=results.next
+print("\n Testing partial matching")
+results=playlist.search_song("mo")
+print(results.song.title,"-",results.song.artist)
+print("\n searching for a keyword that doesn't exist")
+results=playlist.search_song("Teddy Afro")
+if results is None:
+    print("No matching songs found")
+else:
+    while results is not None:
+        print(results.song.title,"-",results.song.artist)
+        results=results.next
 
