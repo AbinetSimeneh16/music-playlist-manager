@@ -223,4 +223,33 @@ class DoublyPlaylist:
             temporary.next,temporary.prev=temporary.prev,temporary.next
             temporary=temporary.prev
         self.head, self.tail=self.tail,self.head
+    def remove_song(self,song_id):
+        temporary=self.head
+        while temporary is not None:
+            if temporary.song.song_id==song_id:
+                break
+            temporary=temporary.next
+        if temporary is None:
+            return None
+        successor=temporary.next
+        predecessor=temporary.prev
+        removed_song=temporary.song
+        if temporary.prev is None:
+            self.head=temporary.next
+        else:
+            temporary.prev.next=temporary.next
+        if temporary.next is None:
+            self.tail=temporary.prev
+        else:
+            temporary.next.prev=temporary.prev
+        if self.head is None:
+            self.tail=None
+            self.current=None
+            return removed_song
+        if self.current==temporary:
+            if successor is not None:
+                self.current=successor
+            else:
+                self.current=predecessor
+        return removed_song
             
