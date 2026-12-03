@@ -260,3 +260,17 @@ if results is not None:
         if temp == results:
             break
 
+print("\n Testing insering songs in the playlist using circular linked list")
+insert_test = CircularPlaylist()
+
+insert_test.add_song(Song(1, "Perfect", "Ed Sheeran", "Divide", 263))
+insert_test.add_song(Song(2, "Believer", "Imagine Dragons", "Evolve", 204))
+insert_test.add_song(Song(3, "Photograph", "Ed Sheeran", "X", 240))
+
+insert_test.insert_song(0, Song(4, "Faded", "Alan Walker", "Different World", 212))
+
+insert_test.insert_song(2, Song(5, "Thunder", "Imagine Dragons", "Evolve", 187))
+
+insert_test.insert_song(5, Song(6, "Shape of You", "Ed Sheeran", "Divide", 233))
+print("\nAfter insertions:")
+insert_test.display_playlist()

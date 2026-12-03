@@ -415,7 +415,48 @@ class CircularPlaylist:
         if results_head is not None:
             results_tail.next=results_head
         return results_head
-    
+    def insert_song(self,p,song):
+        if p<0:
+            print("Invalid position")
+            return
+        t=self.head
+        if t is not None:
+            while True:
+                if t.song.song_id==song.song_id:
+                    print("Duplicate song ID. Song is not inserted")
+                    return
+                t=t.next
+                if t==self.head:
+                    break
+        newnode=CircularNode(song)
+
+        if self.head is None:
+            if p!=0:
+                print("invalid position")
+                return
+            self.head=newnode
+            self.tail=newnode
+            self.current=newnode
+            newnode.next=newnode
+            return
+        if p==0:
+            newnode.next=self.head
+            self.head=newnode
+            self.tail.next=self.head
+            return
+        t=self.head
+        i=0
+        while i<p - 1 and t !=self.tail:
+            t=t.next
+            i+=1
+        if i!=p - 1:
+            print("invalid position")
+            return
+        newnode.next=t.next
+        t.next=newnode
+
+        if t==self.tail:
+            self.tail=newnode
     
 
             
