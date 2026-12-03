@@ -152,3 +152,5 @@ else:
     print("playlist is empty")
 print("\n Testing display playlist:")
 doubly_test.display_playlist()
+print("\n Testing total_duration")
+print("Total duration:",doubly_test.total_duration(),"seconds")

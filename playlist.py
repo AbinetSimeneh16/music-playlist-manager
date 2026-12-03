@@ -208,4 +208,11 @@ class DoublyPlaylist:
         while temporary is not None:
             print(temporary.song.title, temporary.song.artist)
             temporary=temporary.next
+    def total_duration(self):
+        total=0
+        temporary=self.head
+        while temporary is not None:
+            total+=temporary.song.duration
+            temporary=temporary.next
+        return total
             
