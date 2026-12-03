@@ -181,4 +181,12 @@ class DoublyPlaylist:
             self.tail.next=newnode
             newnode.prev=self.tail
             self.tail=newnode
+    
+    def previous_song(self):
+        if self.current is None:
+            return None
+        if self.current.prev is None:
+            return None
+        self.current=self.current.prev
+        return self.current.song
             

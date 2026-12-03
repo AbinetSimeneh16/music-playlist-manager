@@ -118,3 +118,16 @@ print("Forward connection")
 print(doubly_test.head.next.song.title)
 print("Backward Connection")
 print(doubly_test.tail.prev.song.title)
+print("\n Testing previous_song:")
+doubly_test.current=doubly_test.tail
+previous=doubly_test.previous_song()
+if previous is not None:
+    print("Now playing:",previous.title,"-",previous.artist)
+else:
+    print("No previous song available")
+print("\n Testing boundary conditions")
+previous=doubly_test.previous_song()
+if previous is None:
+    print("No previous song available")
+print("To check that the current song hasn't changed:")
+print(doubly_test.current.song.title)
