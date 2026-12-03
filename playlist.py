@@ -307,5 +307,27 @@ class DoublyPlaylist:
                     resultstail=newnode
             temporary=temporary.next
         return resultshead
+class CircularNode:
+    def __init__(self,song):
+        self.song=song
+        self.next=None
+class CircularPlaylist:
+    def __init__(self):
+        self.head=None
+        self.tail=None
+        self.current=None
+    def add_song(self,song):
+        new_node=CircularNode(song)
+        if self.head is None:
+            self.head=new_node
+            self.tail=new_node
+            self.current=new_node
+            new_node.next=new_node
+        else:
+            self.tail.next=new_node
+            self.tail=new_node
+            self.tail.next=self.head
+    
+    
 
             

@@ -1,4 +1,4 @@
-from playlist import Song, Playlist,DoublyPlaylist
+from playlist import Song, Playlist,DoublyPlaylist,CircularPlaylist
 print("\n Testing add song function in single linked list")
 
 playlist = Playlist()
@@ -196,6 +196,16 @@ print(results.song.title,"-",results.song.artist)
 print("\n Testing a search with no matches")
 results=insert_test.search_song("Love")
 print(results)
-
-
-
+print("\n Testing Circular linked ist")
+circular_test=CircularPlaylist()
+circular_test.add_song(Song(1,"Happy","NF","Hope",200))
+circular_test.add_song(Song(2,"Romeo","Taylor","Ophilia",100))
+circular_test.add_song(Song(3,"Merkeb","Teddy","Das Tal",240))
+print(circular_test.head.song.title)
+print(circular_test.tail.song.title)
+print(circular_test.tail.next.song.title)
+print("\n Single node case")
+single=CircularPlaylist()
+single.add_song(Song(4,"Faded","Alan walker","Different world",212))
+print(single.head==single.tail)
+print(single.head.next==single.head)
