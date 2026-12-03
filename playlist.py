@@ -291,5 +291,21 @@ class DoublyPlaylist:
         else:
             self.tail=newnode
         temporary.next=newnode
+    def search_song(self,title):
+        resultshead=None
+        resultstail=None
+        temporary=self.head
+        while temporary is not None:
+            if title.lower() in temporary.song.title.lower():
+                newnode=DoublyNode(temporary.song)
+                if resultshead is None:
+                    resultshead=newnode
+                    resultstail=newnode
+                else:
+                    resultstail.next=newnode
+                    newnode.prev=resultstail
+                    resultstail=newnode
+            temporary=temporary.next
+        return resultshead
 
             

@@ -181,4 +181,21 @@ insert_test.insert_song(2,Song(5,"Thunder","Imagine Dragons","Evolve",187))
 insert_test.insert_song(5,Song(6,"Failed","Alan Walker","Different world",212))
 print("\n After insertion:")
 insert_test.display_playlist()
+print("\n Testing search_song:")
+results=insert_test.search_song("Thunder")
+if results is None:
+    print("No matching songs found")
+else:
+    temporary=results
+    while temporary is not None:
+        print(temporary.song.title,"-",temporary.song.artist)
+        temporary=temporary.next
+print("\n Testing a case sensitive search")
+results=insert_test.search_song("THUNDER")
+print(results.song.title,"-",results.song.artist)
+print("\n Testing a search with no matches")
+results=insert_test.search_song("Love")
+print(results)
+
+
 
