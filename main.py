@@ -131,3 +131,16 @@ if previous is None:
     print("No previous song available")
 print("To check that the current song hasn't changed:")
 print(doubly_test.current.song.title)
+print("\n Testing DoublyPlaylist next_song:")
+doubly_test.current=doubly_test.head
+next_track=doubly_test.next_song()
+if next_track is not None:
+    print("Now playing:",next_track.title,"-",next_track.artist)
+else:
+    print("No next song available")
+print("\n Testing the boundary condition")
+next_track=doubly_test.next_song()
+if next_track is None:
+    print("No next song available")
+print("To check that the current song remains unchanged")
+print(doubly_test.current.song.title)

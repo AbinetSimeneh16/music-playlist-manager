@@ -189,4 +189,11 @@ class DoublyPlaylist:
             return None
         self.current=self.current.prev
         return self.current.song
+    def next_song(self):
+        if self.current is None:
+            return None
+        if self.current.next is None:
+            return None
+        self.current=self.current.next
+        return self.current.song
             
