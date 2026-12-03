@@ -252,4 +252,44 @@ class DoublyPlaylist:
             else:
                 self.current=predecessor
         return removed_song
+    def insert_song(self,p,song):
+        if p<0:
+            print("Invalid position")
+            return
+        temporary=self.head
+        while temporary is not None:
+            if temporary.song.song_id==song.song_id:
+                print("Duplicate song ID. Song not inserted")
+                return
+            temporary=temporary.next
+        newnode=DoublyNode(song)
+        if self.head is None:
+            if p!=0:
+                print("invalid position")
+                return
+            self.head=newnode
+            self.tail=newnode
+            self.current=newnode
+            return
+        if p==0:
+            newnode.next=self.head
+            self.head.prev=newnode
+            self.head=newnode
+            return
+        temporary=self.head
+        n=0
+        while n<p-1 and temporary is not None:
+            temporary=temporary.next
+            n+=1
+        if temporary is None:
+            print("Invalid position")
+            return
+        newnode.next=temporary.next
+        newnode.prev=temporary
+        if temporary.next is not None:
+            temporary.next.prev=newnode
+        else:
+            self.tail=newnode
+        temporary.next=newnode
+
             
