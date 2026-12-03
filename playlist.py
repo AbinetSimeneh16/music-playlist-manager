@@ -215,4 +215,12 @@ class DoublyPlaylist:
             total+=temporary.song.duration
             temporary=temporary.next
         return total
+    def reverse_playlist(self):
+        if self.head is None or self.head.next is None:
+            return
+        temporary=self.head
+        while temporary is not None:
+            temporary.next,temporary.prev=temporary.prev,temporary.next
+            temporary=temporary.prev
+        self.head, self.tail=self.tail,self.head
             
