@@ -224,3 +224,39 @@ print("\n Testing display_playlist:")
 circular_test.display_playlist()
 print("\nTesting total_duration:")
 print(circular_test.total_duration())
+print("\n Testing removing a song")
+remove_test=CircularPlaylist()
+remove_test.add_song(Song(1,"Happy","NF","Hope",200))
+remove_test.add_song(Song(2,"Romeo","Taylor","Ophilia",100))
+remove_test.add_song(Song(3,"Merkeb","Teddy","Das Tal",240))
+print("\n Trying removing a middle song")
+removed=remove_test.remove_song(2)
+print(removed.title)
+remove_test.display_playlist()
+print("Try to remove the head:")
+removed=remove_test.remove_song(1)
+print(removed.title)
+remove_test.display_playlist()
+print("\n try removing the tail")
+removed=remove_test.remove_song(3)
+print(removed.title)
+print("\n removing a non-existent song")
+print(remove_test.remove_song(100))
+print("\n Testing search song in circular linked list")
+search_test = CircularPlaylist()
+
+search_test.add_song(Song(1, "Perfect", "Ed Sheeran", "Divide", 263))
+search_test.add_song(Song(2, "Believer", "Imagine Dragons", "Evolve", 204))
+search_test.add_song(Song(3, "Photograph", "Ed Sheeran", "Divide", 240))
+search_test.add_song(Song(4, "Faded", "Alan Walker", "Different World", 212))
+print("\nSearching by title:")
+results = search_test.search_song("perfect")
+
+if results is not None:
+    temp = results
+    while True:
+        print(temp.song.title, "-", temp.song.artist)
+        temp = temp.next
+        if temp == results:
+            break
+

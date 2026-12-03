@@ -337,26 +337,84 @@ class CircularPlaylist:
         self.current=self.current.next
         return self.current.song
     def display_playlist(self):
-        temp=self.head
-        if temp is None:
+        temporary=self.head
+        if temporary is None:
             print("The playlist is empty")
             return
         while True:
-            print(temp.song.title, temp.song.artist)
-            temp=temp.next
-            if temp==self.head:
+            print(temporary.song.title, temporary.song.artist)
+            temporary=temporary.next
+            if temporary==self.head:
                 break
     def total_duration(self):
         total=0
-        temp=self.head
-        if temp is None:
+        temporary=self.head
+        if temporary is None:
             return 0
         while True:
-            total+=temp.song.duration
-            temp=temp.next
-            if temp==self.head:
+            total+=temporary.song.duration
+            temporary=temporary.next
+            if temporary==self.head:
                 break
         return total
+    def remove_song(self,song_id):
+        temporary=self.head
+        previous=None
+        if self.head is None:
+            return
+        while True:
+            if temporary.song.song_id==song_id:
+                break
+            previous=temporary
+            temporary=temporary.next
+            if temporary==self.head:
+                break
+            
+        if temporary is None:
+            return None
+        successor = temporary.next
+        removed_song = temporary.song
+        if temporary==self.head and temporary==self.tail:
+            self.head=None
+            self.tail=None
+            self.current=None
+            return removed_song
+        if previous is None:
+            self.head=temporary.next
+        else:
+            previous.next=temporary.next
+        if temporary==self.tail:
+            self.tail=previous
+            self.tail.next=self.head
+        if self.head is None:
+            self.tail=None
+            self.current=None
+            return removed_song
+        if self.current == temporary:
+            self.current=successor
+        return removed_song
+    def search_song(self,keyword):
+        results_head=None
+        results_tail=None
+        temporary=self.head
+        if temporary is None:
+            print("The playlist is empty")
+            return
+        while True:
+            if(keyword.lower() in temporary.song.title.lower()or keyword.lower() in temporary.song.artist.lower() or keyword.lower() in temporary.song.album.lower()):
+                newnode=CircularNode(temporary.song)
+                if results_head is None:
+                    results_head=newnode
+                    results_tail=newnode
+                else:
+                    results_tail.next=newnode
+                    results_tail=newnode
+            temporary=temporary.next
+            if temporary==self.head:
+                break
+        if results_head is not None:
+            results_tail.next=results_head
+        return results_head
     
     
 
