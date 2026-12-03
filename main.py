@@ -150,3 +150,5 @@ if current is not None:
     print("Currently playing:", current.title,"-",current.artist)
 else:
     print("playlist is empty")
+print("\n Testing display playlist:")
+doubly_test.display_playlist()

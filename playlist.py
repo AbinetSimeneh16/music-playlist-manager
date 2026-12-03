@@ -200,4 +200,12 @@ class DoublyPlaylist:
         if self.current is None:
             return None
         return self.current.song
+    def display_playlist(self):
+        temporary=self.head
+        if temporary is None:
+            print("The playlist is empty")
+            return
+        while temporary is not None:
+            print(temporary.song.title, temporary.song.artist)
+            temporary=temporary.next
             
