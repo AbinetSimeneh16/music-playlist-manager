@@ -1,4 +1,4 @@
-from playlist import Song, Playlist
+from playlist import Song, Playlist,DoublyPlaylist
 print("\n Testing add song function in single linked list")
 
 playlist = Playlist()
@@ -106,3 +106,15 @@ insert_test.insert_song(100,song6)
 print("\n Testing insert song by entering duplicate id")
 song6=Song(1, "paralyzed", "NF", "Hope", 200)
 insert_test.insert_song(0,song6)
+print("\nTesting doubly linked list")
+doubly_test=DoublyPlaylist()
+song1=Song(1,"Tenanekegn","Teddy Afro","Tikur sew",240)
+song2=Song(2,"Sayat","Tamrat Desta","Kanchi Aybeltm",300)
+doubly_test.add_song(song1)
+doubly_test.add_song(song2)
+print("Head:",doubly_test.head.song.title)
+print("Tail:",doubly_test.tail.song.title)
+print("Forward connection")
+print(doubly_test.head.next.song.title)
+print("Backward Connection")
+print(doubly_test.tail.prev.song.title)

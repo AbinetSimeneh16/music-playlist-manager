@@ -155,4 +155,30 @@ class Playlist:
         temporary.next=newnode
         if temporary==self.tail:
             self.tail=newnode
+class DoublyNode:
+    def __init__(self,song):
+        self.song=song
+        self.next=None
+        self.prev=None
+class DoublyPlaylist:
+    def __init__(self):
+        self.head=None
+        self.tail=None
+        self.current=None
+    def add_song(self,song):
+        temporary=self.head
+        while temporary is not None:
+            if temporary.song.song_id==song.song_id:
+                print("Duplicate song id. song is not added")
+                return
+            temporary=temporary.next
+        newnode=DoublyNode(song)
+        if self.head is None:
+            self.head=newnode
+            self.tail=newnode
+            self.current=newnode
+        else:
+            self.tail.next=newnode
+            newnode.prev=self.tail
+            self.tail=newnode
             
