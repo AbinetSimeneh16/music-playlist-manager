@@ -196,4 +196,8 @@ class DoublyPlaylist:
             return None
         self.current=self.current.next
         return self.current.song
+    def current_song(self):
+        if self.current is None:
+            return None
+        return self.current.song
             

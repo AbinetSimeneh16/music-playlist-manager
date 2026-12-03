@@ -144,3 +144,9 @@ if next_track is None:
     print("No next song available")
 print("To check that the current song remains unchanged")
 print(doubly_test.current.song.title)
+print("\n Testing current_song:")
+current=doubly_test.current_song()
+if current is not None:
+    print("Currently playing:", current.title,"-",current.artist)
+else:
+    print("playlist is empty")
