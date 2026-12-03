@@ -346,6 +346,17 @@ class CircularPlaylist:
             temp=temp.next
             if temp==self.head:
                 break
+    def total_duration(self):
+        total=0
+        temp=self.head
+        if temp is None:
+            return 0
+        while True:
+            total+=temp.song.duration
+            temp=temp.next
+            if temp==self.head:
+                break
+        return total
     
     
 
