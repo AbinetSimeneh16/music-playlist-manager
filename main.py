@@ -274,3 +274,18 @@ insert_test.insert_song(2, Song(5, "Thunder", "Imagine Dragons", "Evolve", 187))
 insert_test.insert_song(5, Song(6, "Shape of You", "Ed Sheeran", "Divide", 233))
 print("\nAfter insertions:")
 insert_test.display_playlist()
+
+print("Testing reverse playlist in circular linked list")
+reverse_test = CircularPlaylist()
+
+reverse_test.add_song(Song(1, "Perfect", "Ed Sheeran", "Divide", 263))
+reverse_test.add_song(Song(2, "Believer", "Imagine Dragons", "Evolve", 204))
+reverse_test.add_song(Song(3, "Photograph", "Ed Sheeran", "X", 240))
+
+print("\nBefore reversing:")
+reverse_test.display_playlist()
+
+reverse_test.reverse_playlist()
+
+print("\nAfter reversing:")
+reverse_test.display_playlist()

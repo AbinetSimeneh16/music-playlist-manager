@@ -457,6 +457,20 @@ class CircularPlaylist:
 
         if t==self.tail:
             self.tail=newnode
+    def reverse_playlist(self):
+        if self.head is None or self.head==self.tail:
+            return
+        previous=self.tail
+        current=self.head
+        next_node=None
+        while current!=self.tail:
+            next_node=current.next
+            current.next=previous
+            previous=current
+            current=next_node
+        current.next=previous
+        self.tail=self.head
+        self.head=current
     
 
             
