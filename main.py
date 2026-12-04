@@ -45,6 +45,7 @@ while x:
 
     if choice == "1":
         print("\nRunning Singly Linked List Tests...")
+        print("\n    demonstration Tests   ")
         print("\n Testing add song function in single linked list")
 
         playlist = Playlist()
@@ -152,90 +153,291 @@ while x:
         print("\n Testing insert song by entering duplicate id")
         song6=Song(1, "paralyzed", "NF", "Hope", 200)
         insert_test.insert_song(0,song6)
-        print("\nTesting current song preservation:")
+       
+        print("\nSINGLY LINKED LIST ASSERTION TESTS ")
 
         test = Playlist()
 
-        test.add_song(Song(1, "A", "Artist", "Album", 100))
-        assert test.current.song.song_id == 1
+        song1 = Song(1, "Imagine", "John Lennon", "Imagine", 180)
+        song2 = Song(2, "Bohemian Rhapsody", "Queen", "A Night at the Opera", 300)
+        song3 = Song(3, "Numb", "Linkin Park", "Meteora", 210)
 
-        test.add_song(Song(2, "B", "Artist", "Album", 200))
-        test.add_song(Song(3, "C", "Artist", "Album", 300))
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
 
-        assert test.current.song.song_id == 1
+        assert test.head.song == song1
+        assert test.tail.song == song3
+        assert test.current.song == song1
+        assert test.head.next.song == song2
+        assert test.tail.next is None
 
-        test.current = test.head.next
+        print("1. Adding songs and checking references: PASSED")
+
+
+        duplicate = Song(1, "Another Song", "Another Artist", "Album", 200)
+
+        old_tail = test.tail
+        old_duration = test.total_duration()
+
+        test.add_song(duplicate)
+
+        assert test.tail == old_tail
+        assert test.total_duration() == old_duration
+
+        print("2. Duplicate song ID: PASSED")
+
+
+        assert test.current_song() == song1
+
+        print("3. Current song: PASSED")
+
+
+        assert test.next_song() == song2
+        assert test.next_song() == song3
+        assert test.next_song() is None
+        assert test.current.song == song3
+
+        print("4. Next song and tail boundary: PASSED")
+
+
+        search_result = test.search_song("B")
+
+        assert search_result is not None
+        assert search_result.song == song2
+
+        print("5. Search for an existing song: PASSED")
+
+
+        assert test.search_song("Nonexistent") is None
+
+        print("6. Search for a nonexistent song: PASSED")
+
+
+        assert test.total_duration() == 690
+
+        print("7. Total duration: PASSED")
+
+
+        song4 = Song(4, "Perfect", "Ed Sheeran", "Divide", 250)
+
+        test.insert_song(0, song4)
+
+        assert test.head.song == song4
+        assert test.head.next.song == song1
+
+        print("8. Insert at the beginning: PASSED")
+
+
+        song5 = Song(5, "Yellow", "Coldplay", "Parachutes", 240)
+
+        test.insert_song(2, song5)
+
+        assert test.head.next.next.song == song5
+
+        print("9. Insert in the middle: PASSED")
+
+        song6 = Song(6, "Halo", "Beyonce", "I Am... Sasha Fierce", 220)
+
+        test.insert_song(5, song6)
+
+        assert test.tail.song == song6
+        assert test.tail.next is None
+
+        print("10. Insert at the end: PASSED")
+
+
+        duplicate_insert = Song(2, "Different Song", "Different Artist", "Album", 150)
+
+        old_tail = test.tail
+        old_duration = test.total_duration()
+
+        test.insert_song(2, duplicate_insert)
+
+        assert test.tail == old_tail
+        assert test.total_duration() == old_duration
+
+        print("11. Duplicate ID during insertion: PASSED")
+
+
+        old_head = test.head
+        old_tail = test.tail
+        old_duration = test.total_duration()
+
+        test.insert_song(-1, Song(7, "Test A", "Artist A", "Album A", 100))
+        test.insert_song(20, Song(8, "Test B", "Artist B", "Album B", 100))
+
+        assert test.head == old_head
+        assert test.tail == old_tail
+        assert test.total_duration() == old_duration
+
+        print("12. Invalid insertion positions: PASSED")
+
+
+        test = Playlist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        test.next_song()
+        selected_song = test.current
+
+        test.insert_song(0, song4)
+
+        assert test.current == selected_song
+        assert test.current.song == song2
+
+        print("13. Current song after insertion: PASSED")
+
+
+        test = Playlist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        test.next_song()
+        selected_song = test.current
 
         test.reverse_playlist()
 
-        assert test.current.song.song_id == 2
+        assert test.head.song == song3
+        assert test.head.next.song == song2
+        assert test.tail.song == song1
+        assert test.tail.next is None
+        assert test.current == selected_song
+        assert test.current.song == song2
 
-        print("Singly linked list passed!")
+        print("14. Reverse playlist and preserve current song: PASSED")
 
-        print("\nTesting current song deletion:")
-
-        test = Playlist()
-
-        test.add_song(Song(1, "A", "Artist", "Album", 100))
-        test.add_song(Song(2, "B", "Artist", "Album", 200))
-        test.add_song(Song(3, "C", "Artist", "Album", 300))
-        test.current = test.head.next
-
-        test.remove_song(2)
-
-        assert test.current.song.song_id == 3
-
-        test.current = test.tail
-
-        test.remove_song(3)
-
-        assert test.current.song.song_id == 1
-
-        print("Singly linked list passed!")
-        print("\nadding one song, reversing it, and deleting it:")
 
         test = Playlist()
 
-        test.add_song(Song(1, "A", "Artist", "Album", 100))
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
 
-        assert test.head == test.tail
-        assert test.current == test.head
-        assert test.head.next is None
+        assert test.remove_song(1) == song1
+        assert test.head.song == song2
 
-        test.reverse_playlist()
+        print("15. Remove the head: PASSED")
 
-        assert test.head == test.tail
-        assert test.current == test.head
 
-        test.remove_song(1)
+        
+        assert test.remove_song(2) == song2
+        assert test.head.song == song3
+        assert test.tail.song == song3
 
+        print("16. Remove a middle song: PASSED")
+
+
+        
+        test = Playlist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        assert test.remove_song(3) == song3
+        assert test.tail.song == song2
+        assert test.tail.next is None
+
+        print("17. Remove the tail: PASSED")
+
+
+        
+        test = Playlist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        test.next_song()
+
+        assert test.remove_song(2) == song2
+        assert test.current.song == song3
+
+        print("18. Remove current song with a successor: PASSED")
+
+
+        test = Playlist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        test.next_song()
+        test.next_song()
+
+        assert test.remove_song(3) == song3
+        assert test.current.song == song2
+        assert test.tail.song == song2
+
+        print("19. Remove current tail song: PASSED")
+
+
+        test = Playlist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+
+        old_head = test.head
+        old_tail = test.tail
+
+        assert test.remove_song(100) is None
+        assert test.head == old_head
+        assert test.tail == old_tail
+
+        print("20. Remove nonexistent song: PASSED")
+
+
+        test = Playlist()
+
+        test.add_song(song1)
+
+        assert test.remove_song(1) == song1
         assert test.head is None
         assert test.tail is None
         assert test.current is None
 
-        print("Singly linked list passed!")
-        print("\nTesting empty singly linked list:")
+        print("21. Remove the only song: PASSED")
+
 
         test = Playlist()
-
-        assert test.head is None
-        assert test.tail is None
-        assert test.current is None
 
         assert test.current_song() is None
         assert test.next_song() is None
+        assert test.search_song("Imagine") is None
         assert test.remove_song(1) is None
-        assert test.search_song("A") is None
         assert test.total_duration() == 0
 
         test.reverse_playlist()
-        test.display_playlist()
 
         assert test.head is None
         assert test.tail is None
         assert test.current is None
 
-        print("Singly linked list passed!")
+        print("22. Empty playlist: PASSED")
+
+
+        test = Playlist()
+
+        test.add_song(song1)
+
+        assert test.head == test.tail
+        assert test.tail == test.current
+        assert test.current_song() == song1
+        assert test.next_song() is None
+
+        test.reverse_playlist()
+
+        assert test.head == test.tail
+        assert test.head.song == song1
+
+        print("23. Single-song playlist: PASSED")
+
+
         choice = input("\nEnter your choice(from number 1 to 4): ")
         if choice=="4":
             x=False
@@ -334,93 +536,331 @@ while x:
         print("\n Testing a search with no matches")
         results=insert_test.search_song("Love")
         print(results)
-        print("\nTesting current song preservation:")
+       
+        print("\nDOUBLY LINKED LIST ASSERTION TESTS")
 
         test = DoublyPlaylist()
 
-        test.add_song(Song(1, "A", "Artist", "Album", 100))
-        assert test.current.song.song_id == 1
+        song1 = Song(1, "Imagine", "John Lennon", "Imagine", 180)
+        song2 = Song(2, "Bohemian Rhapsody", "Queen", "A Night at the Opera", 300)
+        song3 = Song(3, "Numb", "Linkin Park", "Meteora", 210)
 
-        test.add_song(Song(2, "B", "Artist", "Album", 200))
-        test.add_song(Song(3, "C", "Artist", "Album", 300))
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
 
-        assert test.current.song.song_id == 1
+        assert test.head.song == song1
+        assert test.tail.song == song3
+        assert test.current.song == song1
+        assert test.head.prev is None
+        assert test.head.next.song == song2
+        assert test.head.next.prev == test.head
+        assert test.tail.prev.song == song2
+        assert test.tail.next is None
 
-        test.current = test.head.next
+        print("1. Adding songs and checking references: PASSED")
+
+
+        duplicate = Song(1, "Another Song", "Another Artist", "Album", 200)
+
+        old_tail = test.tail
+        old_duration = test.total_duration()
+
+        test.add_song(duplicate)
+
+        assert test.tail == old_tail
+        assert test.total_duration() == old_duration
+
+        print("2. Duplicate song ID: PASSED")
+
+
+        assert test.current_song() == song1
+
+        print("3. Current song: PASSED")
+
+
+        assert test.next_song() == song2
+        assert test.next_song() == song3
+
+        print("4. Forward navigation: PASSED")
+
+
+        assert test.next_song() is None
+        assert test.current.song == song3
+
+        print("5. Forward navigation boundary: PASSED")
+
+
+        assert test.previous_song() == song2
+        assert test.previous_song() == song1
+
+        print("6. Backward navigation: PASSED")
+
+
+        assert test.previous_song() is None
+        assert test.current.song == song1
+
+        print("7. Backward navigation boundary: PASSED")
+
+
+        search_result = test.search_song("Bohemian")
+
+        assert search_result is not None
+        assert search_result.song == song2
+        assert search_result.prev is None
+        assert search_result.next is None
+
+        print("8. Search for an existing song: PASSED")
+
+
+        assert test.search_song("Nonexistent") is None
+
+        print("9. Search for a nonexistent song: PASSED")
+
+
+        assert test.total_duration() == 690
+
+        print("10. Total duration: PASSED")
+
+
+        song4 = Song(4, "Perfect", "Ed Sheeran", "Divide", 250)
+
+        test.insert_song(0, song4)
+
+        assert test.head.song == song4
+        assert test.head.prev is None
+        assert test.head.next.song == song1
+        assert test.head.next.prev == test.head
+
+        print("11. Insert at the beginning: PASSED")
+
+
+        song5 = Song(5, "Yellow", "Coldplay", "Parachutes", 240)
+
+        test.insert_song(2, song5)
+
+        assert test.head.next.next.song == song5
+        assert test.head.next.next.prev.song == song1
+        assert test.head.next.next.next.prev.song == song5
+
+        print("12. Insert in the middle: PASSED")
+
+
+        song6 = Song(6, "Halo", "Beyonce", "I Am... Sasha Fierce", 220)
+
+        test.insert_song(5, song6)
+
+        assert test.tail.song == song6
+        assert test.tail.prev.song == song3
+        assert test.tail.next is None
+        assert test.tail.prev.next == test.tail
+
+        print("13. Insert at the end: PASSED")
+
+
+        duplicate_insert = Song(2, "Different Song", "Different Artist", "Album", 150)
+
+        old_tail = test.tail
+        old_duration = test.total_duration()
+
+        test.insert_song(2, duplicate_insert)
+
+        assert test.tail == old_tail
+        assert test.total_duration() == old_duration
+
+        print("14. Duplicate ID during insertion: PASSED")
+
+
+        old_head = test.head
+        old_tail = test.tail
+        old_duration = test.total_duration()
+
+        test.insert_song(-1, Song(7, "Test A", "Artist A", "Album A", 100))
+        test.insert_song(20, Song(8, "Test B", "Artist B", "Album B", 100))
+
+        assert test.head == old_head
+        assert test.tail == old_tail
+        assert test.total_duration() == old_duration
+
+        print("15. Invalid insertion positions: PASSED")
+
+
+        test = DoublyPlaylist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        test.next_song()
+        selected_song = test.current
+
+        test.insert_song(0, song4)
+
+        assert test.current == selected_song
+        assert test.current.song == song2
+
+        print("16. Current song after insertion: PASSED")
+
+
+        test = DoublyPlaylist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        test.next_song()
+        selected_song = test.current
 
         test.reverse_playlist()
 
-        assert test.current.song.song_id == 2
+        assert test.head.song == song3
+        assert test.tail.song == song1
+        assert test.head.prev is None
+        assert test.tail.next is None
 
-        print("Doubly linked list passed!")
-        print("\nTesting current song deletion:")
+        assert test.head.next.song == song2
+        assert test.head.next.prev == test.head
+        assert test.head.next.next == test.tail
+        assert test.tail.prev == test.head.next
 
-        test = DoublyPlaylist()
+        assert test.current == selected_song
+        assert test.current.song == song2
 
-        test.add_song(Song(1, "A", "Artist", "Album", 100))
-        test.add_song(Song(2, "B", "Artist", "Album", 200))
-        test.add_song(Song(3, "C", "Artist", "Album", 300))
+        print("17. Reverse playlist and preserve current song: PASSED")
 
-        test.current = test.head.next
-
-        test.remove_song(2)
-
-        assert test.current.song.song_id == 3
-
-        test.current = test.tail
-
-        test.remove_song(3)
-
-        assert test.current.song.song_id == 1
-
-        print("Doubly linked list passed!")
-        print("\nadding one song, reversing it, and deleting it:")
 
         test = DoublyPlaylist()
 
-        test.add_song(Song(1, "A", "Artist", "Album", 100))
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
 
-        assert test.head == test.tail
-        assert test.current == test.head
-        assert test.head.next is None
+        assert test.remove_song(1) == song1
+        assert test.head.song == song2
         assert test.head.prev is None
 
-        test.reverse_playlist()
+        print("18. Remove the head: PASSED")
 
+
+        assert test.remove_song(2) == song2
+        assert test.head.song == song3
         assert test.head == test.tail
-        assert test.current == test.head
+        assert test.head.prev is None
+        assert test.head.next is None
 
-        test.remove_song(1)
+        print("19. Remove a middle song: PASSED")
 
-        assert test.head is None
-        assert test.tail is None
-        assert test.current is None
-
-        print("Doubly linked list passed!")
-
-        print("\nTesting empty doubly linked list:")
 
         test = DoublyPlaylist()
 
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        assert test.remove_song(3) == song3
+        assert test.tail.song == song2
+        assert test.tail.next is None
+        assert test.tail.prev.song == song1
+
+        print("20. Remove the tail: PASSED")
+
+
+        test = DoublyPlaylist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        test.next_song()
+
+        assert test.remove_song(2) == song2
+        assert test.current.song == song3
+
+        print("21. Remove current song with a successor: PASSED")
+
+
+        test = DoublyPlaylist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        test.next_song()
+        test.next_song()
+
+        assert test.remove_song(3) == song3
+        assert test.current.song == song2
+        assert test.tail.song == song2
+
+        print("22. Remove current tail song: PASSED")
+
+
+        test = DoublyPlaylist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+
+        old_head = test.head
+        old_tail = test.tail
+
+        assert test.remove_song(100) is None
+        assert test.head == old_head
+        assert test.tail == old_tail
+
+        print("23. Remove nonexistent song: PASSED")
+
+
+        test = DoublyPlaylist()
+
+        test.add_song(song1)
+
+        assert test.remove_song(1) == song1
         assert test.head is None
         assert test.tail is None
         assert test.current is None
+
+        print("24. Remove the only song: PASSED")
+
+
+        test = DoublyPlaylist()
 
         assert test.current_song() is None
         assert test.next_song() is None
         assert test.previous_song() is None
+        assert test.search_song("Imagine") is None
         assert test.remove_song(1) is None
-        assert test.search_song("A") is None
         assert test.total_duration() == 0
 
         test.reverse_playlist()
-        test.display_playlist()
 
         assert test.head is None
         assert test.tail is None
         assert test.current is None
 
-        print("Doubly linked list passed!")
+        print("25. Empty playlist: PASSED")
+
+
+        test = DoublyPlaylist()
+
+        test.add_song(song1)
+
+        assert test.head == test.tail
+        assert test.tail == test.current
+        assert test.head.prev is None
+        assert test.head.next is None
+
+        assert test.current_song() == song1
+        assert test.next_song() is None
+        assert test.previous_song() is None
+
+        test.reverse_playlist()
+
+        assert test.head == test.tail
+        assert test.head.song == song1
+
+        print("26. Single-song playlist: PASSED")
+
+
         choice = input("\nEnter your choice(from number 1 to 4): ")
         if choice=="4":
             x=False
@@ -522,96 +962,317 @@ while x:
         print("\nAfter reversing:")
         reverse_test.display_playlist()
 
-        print("\nTesting current song preservation:")
+        
+        print("\nCIRCULAR LINKED LIST ASSERTION TESTS")
 
         test = CircularPlaylist()
 
-        test.add_song(Song(1, "A", "Artist", "Album", 100))
-        assert test.current.song.song_id == 1
+        song1 = Song(1, "Imagine", "John Lennon", "Imagine", 180)
+        song2 = Song(2, "Bohemian Rhapsody", "Queen", "A Night at the Opera", 300)
+        song3 = Song(3, "Numb", "Linkin Park", "Meteora", 210)
 
-        test.add_song(Song(2, "B", "Artist", "Album", 200))
-        test.add_song(Song(3, "C", "Artist", "Album", 300))
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
 
-        # Current should still be song 1.
-        assert test.current.song.song_id == 1
+        assert test.head.song == song1
+        assert test.tail.song == song3
+        assert test.current.song == song1
+        assert test.tail.next == test.head
+        assert test.head.next.song == song2
+        assert test.head.next.next.song == song3
 
-        # Select song 2.
-        test.current = test.head.next
+        print("1. Adding songs and checking circular references: PASSED")
 
-        # Reverse the playlist.
+
+        duplicate = Song(1, "Another Song", "Another Artist", "Album", 200)
+
+        old_tail = test.tail
+        old_duration = test.total_duration()
+
+        test.add_song(duplicate)
+
+        assert test.tail == old_tail
+        assert test.total_duration() == old_duration
+
+        print("2. Duplicate song ID: PASSED")
+
+
+        assert test.current_song() == song1
+
+        print("3. Current song: PASSED")
+
+
+        assert test.next_song() == song2
+        assert test.next_song() == song3
+
+        print("4. Forward navigation: PASSED")
+
+
+        assert test.next_song() == song1
+        assert test.current == test.head
+
+        print("5. Circular navigation: PASSED")
+
+
+        search_result = test.search_song("Queen")
+
+        assert search_result is not None
+        assert search_result.song == song2
+        assert search_result.next == search_result
+
+        print("6. Search for an existing song: PASSED")
+
+
+        search_result = test.search_song("o")
+
+        assert search_result is not None
+        assert search_result.song == song1
+        assert search_result.next.song == song2
+        assert search_result.next.next.song == song3
+        assert search_result.next.next.next == search_result
+
+        print("7. Search for multiple songs: PASSED")
+
+
+        assert test.search_song("Nonexistent") is None
+
+        print("8. Search for a nonexistent song: PASSED")
+
+
+        assert test.total_duration() == 690
+
+        print("9. Total duration: PASSED")
+
+        song4 = Song(4, "Perfect", "Ed Sheeran", "Divide", 250)
+
+        test.insert_song(0, song4)
+
+        assert test.head.song == song4
+        assert test.head.next.song == song1
+        assert test.tail.next == test.head
+
+        print("10. Insert at the beginning: PASSED")
+
+        song5 = Song(5, "Yellow", "Coldplay", "Parachutes", 240)
+
+        test.insert_song(2, song5)
+
+        assert test.head.next.next.song == song5
+        assert test.tail.next == test.head
+
+        print("11. Insert in the middle: PASSED")
+
+
+        song6 = Song(6, "Halo", "Beyonce", "I Am... Sasha Fierce", 220)
+
+        test.insert_song(5, song6)
+
+        assert test.tail.song == song6
+        assert test.tail.next == test.head
+
+        print("12. Insert at the end: PASSED")
+
+
+        duplicate_insert = Song(2, "Different Song", "Different Artist", "Album", 150)
+
+        old_tail = test.tail
+        old_duration = test.total_duration()
+
+        test.insert_song(2, duplicate_insert)
+
+        assert test.tail == old_tail
+        assert test.total_duration() == old_duration
+
+        print("13. Duplicate ID during insertion: PASSED")
+
+
+        old_head = test.head
+        old_tail = test.tail
+        old_duration = test.total_duration()
+
+        test.insert_song(-1, Song(7, "Test A", "Artist A", "Album A", 100))
+        test.insert_song(20, Song(8, "Test B", "Artist B", "Album B", 100))
+
+        assert test.head == old_head
+        assert test.tail == old_tail
+        assert test.total_duration() == old_duration
+
+        print("14. Invalid insertion positions: PASSED")
+
+
+        test = CircularPlaylist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        test.next_song()
+        selected_song = test.current
+
+        test.insert_song(0, song4)
+
+        assert test.current == selected_song
+        assert test.current.song == song2
+
+        print("15. Current song after insertion: PASSED")
+
+
+        test = CircularPlaylist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        test.next_song()
+        selected_song = test.current
+
         test.reverse_playlist()
 
-        # Current should still be song 2.
-        assert test.current.song.song_id == 2
+        assert test.head.song == song3
+        assert test.head.next.song == song2
+        assert test.tail.song == song1
+        assert test.tail.next == test.head
+        assert test.current == selected_song
+        assert test.current.song == song2
 
-        print("Circular linked list passed!")
-        print("\nTesting current song deletion:")
-
-        test = CircularPlaylist()
-
-        test.add_song(Song(1, "A", "Artist", "Album", 100))
-        test.add_song(Song(2, "B", "Artist", "Album", 200))
-        test.add_song(Song(3, "C", "Artist", "Album", 300))
-
-        test.current = test.head.next
-
-        test.remove_song(2)
-
-        assert test.current.song.song_id == 3
-
-        test.current = test.tail
-
-        test.remove_song(3)
-
-        assert test.current.song.song_id == 1
-
-        print("Circular linked list passed!")
-
-        print("\nAdding one song, reversing it, and deleting it:")
+        print("16. Reverse playlist and preserve current song: PASSED")
 
         test = CircularPlaylist()
 
-        test.add_song(Song(1, "A", "Artist", "Album", 100))
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
 
-        assert test.head == test.tail
-        assert test.current == test.head
-        assert test.head.next == test.head
+        assert test.remove_song(1) == song1
+        assert test.head.song == song2
+        assert test.tail.next == test.head
 
-        test.reverse_playlist()
+        print("17. Remove the head: PASSED")
 
-        assert test.head == test.tail
-        assert test.current == test.head
-        assert test.head.next == test.head
 
-        test.remove_song(1)
+        test = CircularPlaylist()
 
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        assert test.remove_song(2) == song2
+        assert test.head.song == song1
+        assert test.head.next.song == song3
+        assert test.tail.next == test.head
+
+        print("18. Remove a middle song: PASSED")
+
+
+        test = CircularPlaylist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        assert test.remove_song(3) == song3
+        assert test.tail.song == song2
+        assert test.tail.next == test.head
+
+        print("19. Remove the tail: PASSED")
+
+        test = CircularPlaylist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        test.next_song()
+
+        assert test.remove_song(2) == song2
+        assert test.current.song == song3
+
+        print("20. Remove current song with a successor: PASSED")
+
+
+        test = CircularPlaylist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+        test.add_song(song3)
+
+        test.next_song()
+        test.next_song()
+
+        assert test.remove_song(3) == song3
+        assert test.current.song == song1
+        assert test.tail.song == song2
+        assert test.tail.next == test.head
+
+        print("21. Remove current tail song: PASSED")
+
+
+        test = CircularPlaylist()
+
+        test.add_song(song1)
+        test.add_song(song2)
+
+        old_head = test.head
+        old_tail = test.tail
+
+        assert test.remove_song(100) is None
+        assert test.head == old_head
+        assert test.tail == old_tail
+        assert test.tail.next == test.head
+
+        print("22. Remove nonexistent song: PASSED")
+
+
+        test = CircularPlaylist()
+
+        test.add_song(song1)
+
+        assert test.remove_song(1) == song1
         assert test.head is None
         assert test.tail is None
         assert test.current is None
 
-        print("Circular linked list passed!")
-        print("\nTesting empty circular linked list:")
+        print("23. Remove the only song: PASSED")
 
+
+    
         test = CircularPlaylist()
-
-        assert test.head is None
-        assert test.tail is None
-        assert test.current is None
 
         assert test.current_song() is None
         assert test.next_song() is None
+        assert test.search_song("Imagine") is None
         assert test.remove_song(1) is None
-        assert test.search_song("A") is None
         assert test.total_duration() == 0
 
         test.reverse_playlist()
-        test.display_playlist()
 
         assert test.head is None
         assert test.tail is None
         assert test.current is None
 
-        print("Circular linked list passed!")
+        print("24. Empty playlist: PASSED")
+
+
+        test = CircularPlaylist()
+
+        test.add_song(song1)
+
+        assert test.head == test.tail
+        assert test.tail == test.current
+        assert test.head.next == test.head
+
+        assert test.current_song() == song1
+        assert test.next_song() == song1
+
+        test.reverse_playlist()
+
+        assert test.head == test.tail
+        assert test.head.next == test.head
+
+        print("25. Single-song playlist: PASSED")
+
+
         print("\nTesting circular traversal termination:")
 
         test = CircularPlaylist()
@@ -643,6 +1304,9 @@ while x:
         x=False
     else:
         print("Invalid choice!")
+        choice = input("\nEnter your choice(from number 1 to 4): ")
+        if choice=="4":
+            x=False
 
 
 

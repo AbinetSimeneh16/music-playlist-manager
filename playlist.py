@@ -317,6 +317,15 @@ class CircularPlaylist:
         self.tail=None
         self.current=None
     def add_song(self,song):
+        temporary=self.head
+        if temporary is not None:
+            while True:
+                if temporary.song.song_id==song.song_id:
+                    print("Duplicate song ID.Song is not added")
+                    return
+                temporary=temporary.next
+                if temporary==self.head:
+                    break
         new_node=CircularNode(song)
         if self.head is None:
             self.head=new_node
@@ -362,14 +371,17 @@ class CircularPlaylist:
         previous=None
         if self.head is None:
             return
+        found=False
         while True:
             if temporary.song.song_id==song_id:
+                found=True
                 break
             previous=temporary
             temporary=temporary.next
             if temporary==self.head:
                 break
-            
+        if not found:
+            return None
         if temporary is None:
             return None
         successor = temporary.next
@@ -381,6 +393,7 @@ class CircularPlaylist:
             return removed_song
         if previous is None:
             self.head=temporary.next
+            self.tail.next=self.head
         else:
             previous.next=temporary.next
         if temporary==self.tail:
